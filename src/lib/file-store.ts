@@ -1,5 +1,6 @@
 import crypto from "node:crypto";
 import fs from "node:fs/promises";
+import os from "node:os";
 import path from "node:path";
 import {
   MAX_DESCRIPTION_LENGTH,
@@ -8,7 +9,9 @@ import {
 } from "./format";
 import type { FileRecord, PublicFileRecord } from "./types";
 
-const DATA_DIR = path.join(process.cwd(), "data");
+const DATA_DIR = process.env.VERCEL
+  ? path.join(os.tmpdir(), "admin-file-registry-data")
+  : path.join(process.cwd(), "data");
 const UPLOADS_DIR = path.join(DATA_DIR, "uploads");
 const METADATA_PATH = path.join(DATA_DIR, "files.json");
 
@@ -44,7 +47,6 @@ async function ensureDirectories(): Promise<void> {
 }
 
 async function readRecords(): Promise<FileRecord[]> {
-  await ensureDirectories();
   try {
     const raw = await fs.readFile(METADATA_PATH, "utf8");
     const parsed = JSON.parse(raw);
