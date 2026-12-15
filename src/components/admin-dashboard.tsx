@@ -1,14 +1,6 @@
 "use client";
 
-import {
-  ArrowRight,
-  Database,
-  Files,
-  HardDrive,
-  Hash,
-  ShieldCheck,
-} from "lucide-react";
-import Link from "next/link";
+import { Database, Files, HardDrive, Hash, ShieldCheck } from "lucide-react";
 import { useState } from "react";
 import { formatBytes, formatUtcTimestamp } from "@/lib/format";
 import type { PublicFileRecord } from "@/lib/types";
@@ -86,14 +78,6 @@ export function AdminDashboard({ initialFiles }: AdminDashboardProps) {
               </p>
             </div>
           </div>
-
-          <Link
-            href="/user"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-50"
-          >
-            User Panel
-            <ArrowRight className="h-3.5 w-3.5" />
-          </Link>
         </div>
       </header>
 
